@@ -1,0 +1,14 @@
+# The editor agent receives the research brief AND the full draft. Ollama defaults
+# to a 4096-token context and truncates silently, so the editor would "verify"
+# claims against text it never saw. num_ctx cannot be set from crew.jsonc — Ollama's
+# OpenAI-compatible endpoint drops unknown body params — so it has to be baked into
+# a derived model tag here.
+#
+# Rebuild with:
+#   ollama create qwen3-32k -f ollama/qwen3-32k.Modelfile
+# Verify the loaded context after a run with:
+#   ollama ps        # CONTEXT column should read 32768, not 4096
+
+FROM qwen3:latest
+
+PARAMETER num_ctx 32768

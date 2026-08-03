@@ -1,0 +1,21 @@
+[project]
+name = "crew_personal_blog"
+version = "0.1.0"
+description = "crew_personal_blog using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    # google-genai is required by the gemini/* agents; crewai[tools] alone does not include it
+    "crewai[tools,google-genai]>=1.15.7,<2.0.0"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["agents", "crew.jsonc", "personas", "tools", "knowledge", "skills"]
+
+[tool.crewai]
+type = "crew"
+definition = "crew.jsonc"
