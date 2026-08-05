@@ -3,7 +3,7 @@
   "name": "crew_personal_blog",
 
   // Agents to include — each must have a matching agents/<name>.jsonc file
-  "agents": ["topic_researcher", "personaname_personatitle", "editor"],
+  "agents": ["topic_researcher", "personaname_personatitle", "editor", "social_media_manager"],
 
   // Task definitions — executed in order for sequential process
   "tasks": [
@@ -126,6 +126,54 @@
 
       // Task outputs used as context
       "context": ["go_find_the_facts_task", "take_that_brief_pick_task"]
+
+      // "tools": [],
+      // "human_input": false,
+      // "async_execution": false
+    }
+,
+    {
+      // Task identifier
+      "name": "promote_the_finished_post_task",
+
+      // What the task should accomplish
+      // Use {placeholder} inputs here; crewai run prompts for missing values
+      "description": "Take the final edited post on {topic} and write the promo copy in {persona_name}'s voice. Two deliverables: a 4-6 post thread and one standalone post that stands alone without the thread. Lead with the sharpest concrete detail in the piece - a number, a named thing, a specific failure - not a promise about what the reader will learn. Quote the post's own sentences where they already carry the argument. Every claim must appear in the post; if the post hedges, the promo hedges. No thread emoji, no numbered rocket, no rhetorical-question opener, at most one hashtag.",
+
+      // Clear definition of what the output should look like
+      "expected_output": "Markdown with two sections - '## Thread' (4-6 numbered posts, each under 280 characters) and '## Standalone' (one post under 280 characters) - in the persona's voice, every claim traceable to the final post.",
+
+      // Optional task guardrail(s) validate output before completion
+      // Use "guardrail" for one rule or "guardrails" for many
+      // Failed guardrails retry up to guardrail_max_retries times
+      // A string guardrail only sees the output text (see CLAUDE.md, Traps), which
+      // is exactly enough for banned phrasing and length — but not for verifying
+      // claims against the post, which stays the agent backstory's job.
+      "guardrail": "Reject any post over 280 characters, any thread-announcement emoji, any opener that is a rhetorical question, and more than one hashtag total.",
+      "guardrail_max_retries": 2,
+
+      // Advanced task options:
+      // Docs: https://docs.crewai.com/concepts/tasks
+      // "type": "ConditionalTask",
+      // "condition": { "python": "my_project.conditions.should_run" },
+      // "output_json": { "python": "my_project.models.ReportOutput" },
+      // "output_pydantic": null,
+      // "response_model": null,
+      // "converter_cls": { "python": "my_project.converters.CustomConverter" },
+      // "markdown": false,
+      // "input_files": { "brief": "data/brief.txt" },
+      // "security_config": {},
+
+      // Which agent handles this task
+      "agent": "social_media_manager",
+
+      // Where the promo copy lands, alongside output/post.md
+      "output_file": "output/post-social.md",
+
+      // Deliberately narrow, unlike the documentation-only list on the editor task:
+      // omitting context would aggregate the research brief too, and the promo
+      // would start quoting facts the editor cut from the draft.
+      "context": ["check_every_claim_against_task"]
 
       // "tools": [],
       // "human_input": false,

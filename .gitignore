@@ -3,3 +3,9 @@ __pycache__/
 .DS_Store
 output/
 .venv/
+
+# Claude Code project instructions — kept local, not shared via the repo
+CLAUDE.md
+**/CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.local.md
